@@ -1,19 +1,17 @@
 package model;
 
-	public class MCQ extends Question {
+public class MCQ extends Question{
 
-	    public MCQ(String id, String text, String[] options, String correctAnswer, int marks) {
-	        this.questionId = id;
-	        this.text = text;
-	        this.options = options;
-	        this.correctAnswer = correctAnswer;
-	        this.marks = marks;
-	    }
+	public MCQ(String id, String text, String[] options, String correctAnswers, int marks) {
+        this.questionId = id;
+        this.text = text;
+        this.options = options;
+        this.correctAnswer = correctAnswers;
+        this.marks = marks;
+    }
 
-	    @Override
-	    public int evaluate(String response) {
-	        if (response == null || response.isBlank()) return 0;
-	        return response.equalsIgnoreCase(correctAnswer) ? marks : 0;
-	    }
-	}
-
+  public int evaluate(String response) {
+        if (response.equals(null) || response.isBlank()) return 0;
+		return response.equalsIgnoreCase(correctAnswer) ? marks : 0;
+    }
+}

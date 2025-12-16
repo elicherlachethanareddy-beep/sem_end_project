@@ -8,15 +8,15 @@ import java.util.*;
 
 public class QuizEvaluator {
 
-    private String questionsPath;
-    private String responsesPath;
-    private String reportPath;
+     String questionsPath;
+     String responsesPath;
+     String reportPath;
 
     private boolean negativeScoring;   // NEW FLAG
 
-    private List<Question> questions = new ArrayList<>();
-    private Map<String, Map<String, String>> responses = new HashMap<>();
-    private Map<String, Double> scores = new LinkedHashMap<>();
+    List<Question> questions = new ArrayList<>();
+     Map<String, Map<String, String>> responses = new HashMap<>();
+     Map<String, Double> scores = new LinkedHashMap<>();
 
     public QuizEvaluator(String qPath, String rPath, String report, boolean negativeScoring) {
         this.questionsPath = qPath;
@@ -26,7 +26,7 @@ public class QuizEvaluator {
     }
 
     public void loadQuestions() throws Exception {
-    	questions = new QuestionReader(questionsPath).readQuestions();
+        questions = new QuestionReader(questionsPath).readQuestions();
         System.out.println("Loaded " + questions.size() + " questions.");
     }
 
@@ -35,29 +35,28 @@ public class QuizEvaluator {
         System.out.println("Loaded responses for " + responses.size() + " students.");
     }
 
-    public void evaluateAll() {
-        for (var student : responses.entrySet()) {
-            String sid = student.getKey();
-            double total = 0;
+     public void evaluateAll() {
+         for (var student : responses.entrySet()) {
+              String sid = student.getKey();
+              double total = 0;
 
-            for (Question q : questions) {
+             for (Question q : questions) {
                 String resp = student.getValue().getOrDefault(q.getQuestionId(), "");
                 String correct = q.getCorrectAnswer();
                 int marks = q.getMarks();
 
                 // ⭐ REPLACED STRATEGY WITH SIMPLE LOGIC
-                if (resp.equalsIgnoreCase(correct)) {
-                    total += marks;
-                } else {
-                    if (negativeScoring && !resp.isBlank()) {
-                        total -= 0.25 * marks;
-                    }
-                }
-                
-            }
-            
-            scores.put(sid, total);
-        }
+                  if (resp.equalsIgnoreCase(correct)) {
+                   // total += marks;
+                	marks +=1;
+                  } else {
+                     if (negativeScoring && !resp.isBlank()) {
+                         total -= 0.25 * marks;
+                     }
+                 }
+             }
+           
+      }
 
         System.out.println("Evaluation done for " + scores.size() + " students.");
     }

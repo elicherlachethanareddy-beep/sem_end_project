@@ -16,6 +16,8 @@ package model;
 	    public int getMarks() { return marks; }
 
 	    public abstract int evaluate(String response);
+
+		
 	}
 
 
